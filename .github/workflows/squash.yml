@@ -1,0 +1,24 @@
+name: Squash to main
+on:
+  push:
+    branches: [work]
+permissions:
+  contents: write
+jobs:
+  squash:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: work
+          fetch-depth: 0
+      - name: Squash work into a single commit on main
+        run: |
+          git config user.name "lacolavietnam"
+          git config user.email "lacolavietnam@users.noreply.github.com"
+          rm -rf .github
+          git checkout --orphan squashed
+          git add -A
+          git commit -m "Squash test"
+          git branch -m squashed main
+          git push origin main --force
